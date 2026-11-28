@@ -1,0 +1,26 @@
+PlayerAdminGUI 1.0.0 · 网页管理端
+
+1. 需要 Java 21 的 Minecraft 服务端（Paper / Purpur / Spigot / Folia 1.21.x）。
+2. 把 PlayerAdminGUI-1.0.0.jar 放进服务端 plugins/ 文件夹。
+3. 正常启动服务器，控制台会自动打印本机 IP、网页地址和连接令牌，例如：
+   网页管理端已启动: http://192.168.1.10:8720/
+   网页管理令牌: xxxxxxxx
+4. 浏览器打开上面的地址，填入令牌即可管理（设置页也会显示自动获取的服务器 IP）。
+   每次重启服务端都会生成新令牌并写入 config.yml；旧网页会自动退回登录页，用新令牌重新登录即可。
+5. 控制台也能用：/padmin web、/padmin token、/padmin info <玩家>、
+   /padmin kick|ban|unban <玩家>、/padmin banip|unbanip <IP>、
+   /padmin playtime on <分钟> [休息分钟] / off、/padmin wipe <玩家> confirm。
+
+安装为桌面 / 手机 App（PWA）：
+- Chrome / Edge：打开网页后点“设置与令牌 → 安装到桌面”，或地址栏右侧的安装图标。
+- Android Chrome：菜单 → “安装应用” / “添加到主屏幕”。
+- iPhone / iPad Safari：分享按钮 → “添加到主屏幕”。
+- 安装条件：浏览器要求 HTTPS 或 localhost。普通 HTTP 地址仍可正常管理，但不会出现安装入口；需要安装时用 Nginx/Caddy 套 HTTPS 域名反向代理到 8720。
+- 已安装后独立窗口运行、无地址栏；断网时仍能打开界面并显示上次数据快照，实时数据需要联网。
+
+注意：
+- 默认时间限制是关闭的，不会踢人。
+- 网页端口默认 8720；公网访问请在防火墙/安全组放行，并只给管理员 IP。
+- 云主机/NAT 后面自动检测到的是内网 IP，跨公网访问请用公网 IP 或域名。
+- 删除玩家数据不可恢复，会同时清理 EasyBot / SimpleBot 绑定与配置项。
+- 详细说明见 说明文档.md。
