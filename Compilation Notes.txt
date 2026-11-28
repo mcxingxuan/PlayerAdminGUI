@@ -1,3 +1,33 @@
+Compilation Notes (Version 1.0.0)
+Directory:
+- src/main/java      Java source code
+- src/main/resources Plugin configurations, plugin.yml, built‑in web page web/index.html
+                     PWA: web/manifest.webmanifest, web/sw.js, web/icons/*
+- pom.xml            Maven project file
+
+Compile (choose one option):
+1) Maven:
+   mvn -DskipTests package
+   Output: target/PlayerAdminGUI-1.0.0.jar
+
+2) JDK + Spigot API only:
+   javac -encoding UTF-8 --release 21 \
+     -cp spigot-api-1.21.1-R0.1-SNAPSHOT.jar \
+     -d build $(find src/main/java -name "*.java")
+   cp -r src/main/resources/* build/
+   jar cf PlayerAdminGUI-1.0.0.jar -C build .
+
+Server IP: When ApiServer starts, it automatically detects the local IPv4 and prints the web address. The status API also returns webHost / webPort / webUrl; the web settings page reads the same data.
+
+Modify web UI: Edit src/main/resources/web/index.html, re‑compile and restart the server.
+
+PWA: Manifest is at web/manifest.webmanifest, cache policy in web/sw.js, icons in web/icons/.
+After replacing icons or modifying sw.js, update the CACHE version number inside sw.js to invalidate old caches.
+
+Web pages are resources inside the jar file. Server restart is required after jar replacement for changes to take effect.
+
+All version numbers are unified as 1.0.0.
+
 源码说明（版本 1.0.0）
 
 目录：
