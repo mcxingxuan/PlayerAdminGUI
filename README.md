@@ -56,3 +56,7 @@ PlayerAdminGUI 1.0.0 · 网页管理端
 - 云主机/NAT 后面自动检测到的是内网 IP，跨公网访问请用公网 IP 或域名。
 - 删除玩家数据不可恢复，会同时清理 EasyBot / SimpleBot 绑定与配置项。
 - 详细说明见 说明文档.md。
+
+其他链接：
+
+https://dazzlingshadow.rth1.xyz
