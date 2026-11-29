@@ -2,7 +2,7 @@
 
 PlayerAdminGUI 1.0.0 · Web‑Based Admin Panel
 
-1. Requires a Minecraft server running Java 21 (Paper / Purpur / Spigot / Folia 1.21.x).
+1. Requires a Minecraft server running Java 21 (Paper / Purpur / Spigot / Folia 1.21.x-26.3).
 2. Place PlayerAdminGUI-1.0.0.jar into the server plugins/ folder.
 3. Start the server normally. The console automatically prints the local IP, web address and connection token, for example:
    Web admin panel started: http://192.168.1.10:8720/
