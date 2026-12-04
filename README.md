@@ -94,10 +94,6 @@ The default listener is `0.0.0.0:8720`. For public access, open the port in your
 
 ---
 
-## In one line
-
-**Player management, bans, playtime, precise wipes, BOT data cleanup, and six languages — all in one JAR.**
-
 # PlayerAdminGUI
 
 ## 一个 JAR，管好整个 Minecraft 服务器
@@ -194,6 +190,4 @@ PlayerAdminGUI 是一个面向 Minecraft 服务端的玩家管理插件。把 ja
 
 ---
 
-## 一句话
-
-**玩家管理、封禁解封、在线时长、精准删档、BOT 数据清理、六语界面，一个 JAR 全部带走。**
+https://dazzlingshadow.rth1.xyz
