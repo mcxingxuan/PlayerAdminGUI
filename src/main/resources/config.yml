@@ -1,0 +1,175 @@
+# ============================================================
+#  PlayerAdminGUI 配置文件
+#  修改后执行 /padmin reload 生效
+# ============================================================
+
+settings:
+  # 聊天提示前缀，支持 & 颜色代码
+  prefix: "&8[&6玩家管理&8] &r"
+
+  # 每个玩家最多保存多少条行为记录（超出后丢弃最旧的）
+  max-events-per-player: 120
+
+  # 自动保存间隔（分钟）
+  autosave-minutes: 3
+  # 调试模式：输出跨服消息与更多细节
+  debug: false
+
+# ---------- 个性化 / Personalization ----------
+appearance:
+  # 界面语言：zh_cn / en_us / fr_fr / ru_ru / es_es / ar_sa
+  # Language: zh_cn (Chinese), en_us, fr_fr, ru_ru, es_es, ar_sa (Arabic)
+  language: zh_cn
+
+  # 网页标题和游戏内主菜单的显示名（网页显示纯文本；游戏内支持 & 颜色代码）
+  # Display name for the web header and in-game main menu
+  display-name: "PlayerAdminGUI"
+
+  # 网页强调色（#RRGGBB），会用于按钮、导航高亮等
+  # Web accent color (#RRGGBB)
+  web-accent: "#8b5cf6"
+
+  # 游戏内 GUI 边框颜色：blue / green / purple / gold / red
+  # In-game GUI border color
+  gui-accent: blue
+
+# ---------- 自动收集哪些行为 ----------
+# 关掉对应的项可以减少日志量
+log:
+  chat: true            # 聊天内容
+  commands: true        # 执行的指令
+  blocks: true          # 破坏/放置方块
+  deaths: true          # 死亡（含死因）
+  advancements: true    # 获得成就
+  world-change: true    # 切换世界
+
+# ---------- 删除玩家数据（/padmin wipe） ----------
+wipe:
+  # 删除原版数据：playerdata、advancements、stats 及其备份文件
+  # （背包/经验/末影箱/生命饥饿/坐标/进度/统计），并清理主记分板记录
+  vanilla-files: true
+
+  # 精准模式：所有目录默认只认选中玩家的 UUID，不按名字删，避免误删同名文件。
+  # 只有你确实需要清 SimpleBot 这类“按完整玩家名存文件”的插件数据时，才改成 true；
+  # 改成 true 后也仅对插件数据目录生效，原版目录永远只认 UUID。
+  name-match: false
+
+  # 删除前把准备删除的文件备份到 plugins/PlayerAdminGUI/wipe-backup/<时间>/，
+  # 备份失败的文件会跳过删除，可从备份目录原样恢复。
+  backup: true
+
+  # 从服务器白名单中移除，并直接同步 whitelist.json
+  whitelist: true
+
+  # 从封禁列表移除
+  unban: true
+
+  # 登录插件 AuthMe（自动调用 AuthMeApi 注销账号，失败则执行 authme unregister）
+  authme: true
+  # 其他登录插件（如 nLogin / LibreLogin）可在此追加控制台命令
+  login-commands: []
+
+  # BOT 数据清理：插件目录 + 服务端根目录
+  simplebot:
+    auto: true
+    # 自动扫描服务端根目录中名称含 bot 的文件夹（EasyBot / SimpleBot / BotData 等）
+    # 只删该玩家同名数据文件与 YAML 节点；.db/.sqlite 等数据库文件始终跳过
+    scan-root: true
+    # 插件数据目录名（在 plugins/ 下，支持前缀匹配）
+    folders:
+      - "SimpleBot"
+      - "SimpleBots"
+    # 额外要整体删除的数据文件（相对服务器根目录，支持 {player} {uuid} 占位符）
+    # 注意：不要填 bots.yml 这类“全体 BOT 共用”的文件，会被整份删掉。
+    # 只想删某一个 BOT 的条目请用下面的 extra-yaml-keys。
+    files: []
+
+  # EasyBot（易栈 EasyBot，独立主程序）：
+  # 绑定数据主要在 EasyBot 主程序的 appdata 数据库里，不在 plugins/EasyBot。
+  # 根目录 BOT 扫描会识别 EasyBot 文件夹，但只删玩家同名数据文件与 YAML 节点，
+  # .db/.sqlite 等数据库文件一律跳过，不会把全服绑定库删掉。
+  # EasyBot 的解绑主要靠群内/面板操作，不一定提供控制台命令；
+  # 只有你的 EasyBot 版本确实提供控制台解绑命令时才填，{player} 会替换成玩家名。
+  # 不知道命令就留空：只做安全扫描，不解绑。
+  easybot:
+    unbind-commands: []
+    # - "easybot unbind {player}"
+
+  # BOT 的 SQLite 数据库精确清理（实验性，默认关闭）
+  # 只删除指定表里“该玩家”的行，不删数据库文件、不删其他玩家。
+  # 只支持 SQLite 数据库；EasyBot 如果使用 LiteDB 或其他格式，这里会识别失败并跳过。
+  bot-database:
+    enabled: false
+    # 相对服务器根目录的数据库文件；留空则自动扫描根目录 BOT 文件夹下的 .db/.sqlite。
+    # 支持简单通配符，如 EasyBot/appdata/*.db
+    files: []
+    # 表名 / 玩家名列 / UUID 列；留空则尝试自动识别唯一的玩家绑定表。
+    # 自动识别失败时会在删档结果里列出候选表，确认后再填。
+    table: ""
+    player-column: ""
+    uuid-column: ""
+
+  # 额外要删除的数据文件（相对服务器根目录，支持 {player} {uuid} 占位符）
+  extra-files: []
+  #   - "plugins/Essentials/userdata/{uuid}.yml"
+  #   - "plugins/LuckPerms/{uuid}.yml"
+
+  # 额外要删除的 YAML 配置项，格式：文件路径#配置路径（相对服务器根目录）
+  extra-yaml-keys: []
+  #   - "plugins/SimpleBot/bots.yml#bots.{player}"
+  #   - "plugins/SomePlugin/data.yml#players.{uuid}"
+
+  # 额外要执行的控制台命令（支持 {player} {uuid} 占位符）
+  extra-commands: []
+  #   - "lp user {player} clear"
+  #   - "simplebot remove {player}"
+
+# ---------- BungeeCord 群组服 ----------
+# 插件装在子服（Spigot/Paper/Purpur/Folia），不要装进 BungeeCord 代理本身。
+# 开启后通过代理自带的 Forward 通道，把封禁/解禁/踢出同步到所有子服。
+# 跨服消息带 HMAC-SHA256 签名，签名密钥就是下面 api.token（连接令牌）。
+# 要求：所有子服的 api.token 必须完全一致，否则消息会被丢弃。
+bungeecord:
+  enabled: false
+  # 本服在群组里的唯一标识，不填则自动用 server-<端口>
+  server-name: ""
+  sync-ban: true
+  sync-kick: true
+  # 跨服删档：会删除所有子服上的玩家数据，默认关闭
+  sync-wipe: false
+
+# ---------- 游戏时间限制（休息机制，不是封禁） ----------
+# 连续在线达到 limit-minutes 后踢出，并要求休息 rest-minutes 分钟；
+# 休息期间登录会被拒绝，休息结束后自动放行。limit-minutes: 0 或 enabled: false = 不限制。
+# 可在网页管理端“设置与令牌 → 修改时间限制”里改，立即生效，并写入 playtime.yml。
+playtime:
+  enabled: false
+  limit-minutes: 0
+  rest-minutes: 10
+  # 检查间隔（秒），实际限制在 5~10 秒内，保证到点及时踢出
+  check-seconds: 5
+  kick-message: "&e本次游戏时间已到上限，请休息 {rest} 分钟后再回来。"
+
+# ---------- 网页管理端 / HTTP 接口 ----------
+# jar 启动后自动开启网页管理端，浏览器打开 http://服务器IP:8720/ 即可管理，不用进游戏。
+# 这里的 token 就是“连接令牌”，同一串同时用于：
+#   1) 网页端 / HTTP 接口的身份校验
+#   2) 群组服跨服消息的 HMAC 签名（所有子服填同一串）
+# 默认每次启动自动更新令牌并打印到控制台（更安全，旧网页会话会失效）。
+# 群组服需要所有子服共用同一串令牌时，把 rotate-token-on-start 改为 false 并手动统一 token。
+# 安全提醒：远程连接时建议只开放端口给固定 IP，不要直接暴露到公网。
+# 单 jar 网页管理端：开服后浏览器打开 http://服务器IP:8720/
+# 每次启动都会自动生成新令牌，并打印在服务器控制台
+api:
+  enabled: true
+  bind: "0.0.0.0"
+  port: 8720
+  token: ""
+  # 每次启动更新令牌；设为 false 则只在 token 为空时生成
+  rotate-token-on-start: true
+
+# ---------- 客户端下载窗口 ----------
+# 本包已移除内置客户端（原版 jar 内含 82 MB exe 与 apk）。
+# 如需启用，把客户端文件放到 plugins/PlayerAdminGUI/clients/ 后改 true。
+client-download:
+  enabled: false

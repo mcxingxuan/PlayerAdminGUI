@@ -1,118 +1,99 @@
+# PlayerAdminGUI 1.3.0
 
-# PlayerAdminGUI 1.2.0 · Minecraft Player Management Plugin
+## One JAR. Whole-server player management.
 
-- Supports **Paper / Purpur / Spigot / Folia** 1.21.x-26.3.
-- Web UI: dark glass + liquid buttons, fully in Chinese.
-- Tested on: Paper 1.21.4 (build 232), Java 21.
-- All version numbers are unified as **1.2.0**.
+PlayerAdminGUI is a player management plugin for Minecraft servers. Drop the jar into `plugins/`, restart the server, and you can open the admin panel in a browser or run `/padmin` in-game to open the chest-menu GUI.
 
-Once your server is up, the hard part is rarely building the world — it's day-to-day management: who's online, who should be kicked, who's banned, who should take a break, how to clear a player's data after they leave, and having to dig through the console just to tweak a playtime limit.
+No desktop client. No mod required for players. The web panel and the in-game GUI share the same player data, so it works for a solo owner and for a server with several admins.
 
-PlayerAdminGUI puts all of that into a single JAR.
+Supports **Paper / Purpur / Spigot / Folia 1.21.x** on **Java 21**.
 
-Drop `PlayerAdminGUI-1.2.0.jar` into your server's `plugins/` folder and start the server; the console prints the web address and the access token. Open the address in a browser and enter the token, and a dark-glass web admin panel appears right in front of you — no panel software to install, no extra database, and no pile of commands to memorize.
+---
 
-### One web page for every player's status
+## What it does
 
-The player overview refreshes in real time: online status, current session time, total playtime, last online, last IP, join count, ping, level, health and position — all at a glance. Search by player name or UUID, or filter to online players only.
+### Player overview
 
-Click any player to open the detail page:
+Online status, current session time, total playtime, last seen, last IP, join count, ping, level, health, and location — all on one page. Search by player name or UUID, or filter to online players only.
 
-- Kick, ban, unban
-- Player-name bans, IP bans
-- Add notes to record what's going on with that player
+From any player profile you can:
+
+- Kick, ban, or unban
+- Name-ban or IP-ban
+- Add private notes
+- Review recent activity
+- Set a personal playtime limit
 - Delete player data
-- View recent activity
-- Set a per-player playtime limit
 
-The Ban Center manages player bans and IP bans in one place, with permanent bans or a set number of days, lifted automatically on expiry.
+### Ban center
 
-### Wiping data is more than deleting one player folder
+Player bans and IP bans in one place. Permanent or timed, with automatic expiry.
 
-Deleting player data also handles vanilla `playerdata`, `advancements`, `stats` and their backup files, clears main-scoreboard scores and team entries, syncs the whitelist and ban records, cleans up this plugin's profile, notes and activity logs, and processes SimpleBot / EasyBot binding data and related configuration.
+### Playtime limits
 
-It isn't "looks deleted" — it clears as much as it reasonably can. The operation is irreversible, so a confirmation flow is kept.
+This is not a ban. When a player reaches the session limit, they are kicked and must wait out a rest period before joining again. Supports a global rule plus per-player overrides. A per-player rule still applies when the global rule is disabled.
 
-### Playtime limits, managed per player
+### Six interface languages
 
-Off by default, so normal players aren't affected.
+Chinese, English, French, Russian, Spanish, and Arabic. The web panel and in-game GUI share one language pack, and the login page has its own switcher. Arabic switches the web panel to RTL automatically. In-game Arabic depends on the client’s font shaping; some clients may show disconnected letters.
 
-When needed, you can set a global rule: kick after a certain number of minutes of continuous playtime, and let the player back after resting for a while. At the limit the player sees "This session's playtime limit has been reached. Please come back after resting for N minutes." Logins during the break are refused, and access is allowed automatically once it ends.
+### Personalization
 
-The more useful part is **per-player limits**:
+Change the web title, brand name, and in-game main-menu title to your server’s name. Accent color for the web panel and border color for the GUI are also editable. Settings are written back to `config.yml` and reloaded immediately — no manual config editing and no restart.
 
-- Set custom minutes and rest time for an individual player
-- Everyone else keeps following the global rule
-- Per-player limits still apply while the global rule is off
-- A player can be set to "unlimited"
-- Following the global rule can be restored at any time
+### Precise player-data wipe
 
-The player detail page has "Individual playtime limit", and the console works too:
+A wipe targets the selected player’s UUID, never a name match. Vanilla player data — inventory, experience, ender chest, health and hunger, position, advancements, and statistics — is removed together. Other players are untouched.
 
-```
-/padmin playtime player <player> <minutes|off|global> [rest minutes]
-```
+Before deletion, files are backed up to `plugins/PlayerAdminGUI/wipe-backup/<timestamp>/`. Files that fail to back up are skipped. After the wipe, a three-pass verification runs and the console prints the candidate UUID and backup directory.
 
-Who needs a break and who can keep playing — clear at a glance.
+### BOT data cleanup
 
-### Clients built right into the jar
+- **Plugin-folder bots**: scans SimpleBot-style folders and removes only that player’s same-name data files and YAML nodes.
+- **Server-root bots**: detects EasyBot / SimpleBot / BotData folders whose names contain “bot” and applies the same rules.
+- **Exact BOT database cleanup**: off by default. When enabled, it deletes only that player’s binding rows from a chosen SQLite table — not the database file, and not other players. If the table or column is left blank, it auto-detects a single binding table; if several candidates exist, it stops and lists them for confirmation.
 
-1.2.0 no longer depends on external file-sharing. Both the Windows client and the Android client are packaged inside the plugin jar.
-
-After signing in to the web page, open **Settings and Token → Client Download** to download:
-
-- Windows portable EXE: 64-bit Windows 10 / 11, double-click to run, no installation needed
-- Android APK: Android 7.0 and later, install following the system prompts after downloading
-
-The first time the download window opens, the plugin extracts the bundled clients to `plugins/PlayerAdminGUI/clients/`; even if you delete them, opening it again re-extracts them. The download endpoints validate the current login token, and files are served directly from your own server — never through Doubao or third-party file-sharing services.
-
-The clients do not store the server address, login token, cookies or connection records. The desktop client uses an in-memory session and a temporary directory cleaned up on exit; the Android client clears WebStorage, cookies, cache and history on both start and exit, so nothing from the previous connection remains after uninstalling.
-
-### A few more details
-
-- Supports Paper / Purpur / Spigot / Folia 1.21.x, Java 21
-- Tested on Paper 1.21.4
-- Web port defaults to 8720, server IP detected automatically
-- Player cap read from `max-players` in `server.properties`
-- Web token rotated on every start, so old sessions stop working
-- All pages in Chinese, dark glass + purple starry-sky style
-- Console and web page share the same data — what you see is live
-- Single-JAR delivery, configuration centralized in `config.yml`
-
-### Who it's for
-
-- Server owners who want a handy admin panel
-- Friends playing together who need bans, data wipes and timed breaks
-- Anyone who doesn't want to install yet another panel application
-- Anyone who wants quick access to the admin panel from both desktop and phone
-- Anyone who cares where the client download comes from and doesn't want to rely on external file-sharing
+Database deletion backs up the main file plus `-wal/-shm/-journal`, runs inside a transaction, and rolls back on failure. SQLite only. LiteDB and other formats are skipped rather than edited blindly.
 
 ---
 
-## Poster copy
+## Why it holds up on a long-running server
 
-**One JAR to run the whole server.**
-
-Player management · bans and unbans · data wipes · playtime · per-player limits
-
-Windows / Android clients built in, ready when you start the server.
-
-PlayerAdminGUI 1.2.0
+- **One jar, no extra stack**: no separate web service, database, or client.
+- **Hard to misfire**: UUID targeting, pre-delete backup, skip-on-failure, post-delete verification.
+- **Recoverable**: backups keep relative paths, so a bad wipe can be restored.
+- **Multi-admin friendly**: the web panel works remotely; permissions use `padmin.*`.
+- **Owner-controlled**: settings are edited in the web panel or in-game GUI and written back to `config.yml`, so there is no command list to memorize.
+- **Six-language UI**: players and admins can work in the language they know.
 
 ---
 
-## Community / social-media copy
+## Installation
 
-> 
-> One JAR is all you need to manage your server.
-> 
-> 
-> PlayerAdminGUI 1.2.0: web admin panel, player overview, bans and unbans, data wipes, playtime, per-player limits, and Windows / Android clients all bundled inside the jar.
-> 
-> 
-> No extra panel software to install, no client downloads from external file-sharing. Start the server, open the web page, and you're ready to manage your server.
-> 
-> 
-> One JAR to run the whole server.
+1. Run **Java 21** and Minecraft 1.21.x.
+2. Put `PlayerAdminGUI-1.3.0.jar` into `plugins/`.
+3. Start the server normally. The console prints the web address and access token.
+4. Open the address in a browser and enter the token; in-game, run `/padmin`.
 
-Official website：https://dazzlingshadow.rth1.xyz/
+The default listener is `0.0.0.0:8720`. For public access, open the port in your firewall or security group, and preferably restrict it to your admin IP or reach it over a private network / VPN. Do not share the token with anyone who should not have admin access.
+
+---
+
+## Technical details
+
+| Item | Detail |
+|---|---|
+| Plugin version | 1.3.0 |
+| Server | Paper / Purpur / Spigot / Folia 1.21.x |
+| Java | 21 |
+| Client | None; web panel + in-game GUI |
+| UI languages | ZH / EN / FR / RU / ES / AR |
+| Database cleanup | Optional, SQLite only, off by default |
+| Web service | JDK built-in HTTP server, no third-party web framework |
+| Driver | SQLite JDBC 3.46.1.3 bundled |
+
+---
+
+## In one line
+
+**Player management, bans, playtime, precise wipes, BOT data cleanup, and six languages — all in one JAR.**

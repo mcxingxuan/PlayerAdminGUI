@@ -6,7 +6,7 @@
 
     <groupId>com.padmin</groupId>
     <artifactId>PlayerAdminGUI</artifactId>
-    <version>1.2.0</version>
+    <version>1.3.0</version>
     <packaging>jar</packaging>
     <name>PlayerAdminGUI</name>
     <description>图形化玩家管理插件 for Paper 1.21+</description>
