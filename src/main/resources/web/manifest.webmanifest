@@ -1,0 +1,50 @@
+{
+  "id": "/",
+  "name": "PlayerAdmin 玩家管理中心",
+  "short_name": "玩家管理",
+  "description": "Minecraft 服务端网页玩家管理：在线时长、封禁解禁、时间限制、玩家数据清理。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#090714",
+  "theme_color": "#12102a",
+  "categories": ["productivity", "utilities", "games"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "玩家总览",
+      "short_name": "玩家",
+      "url": "/#players",
+      "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "封禁中心",
+      "short_name": "封禁",
+      "url": "/#bans",
+      "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]
+    }
+  ]
+}
